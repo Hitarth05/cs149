@@ -1,0 +1,16 @@
+  671  ls -latr
+  672  ls -la | grep .git
+  673  ls -la cs149
+  674  cd cs149
+  675  pwd
+  676  git init
+  677  git remote add origin https://github.com/Hitarth05/cs149.git
+  678  git remote -v
+  679  mkdir WS_bonus
+  680  cd WS_bonus
+  681  pwd
+  682  which wget
+  683  brew install wget
+  684  which wget
+  685  wget -O out.pdf https://tinyurl.com/yy94jltt
+  686  ls -latr
