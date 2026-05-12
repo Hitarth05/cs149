@@ -1,0 +1,16 @@
+  695  cd xv6-labs-2023
+  696  ls
+  697  cat > user/sleep.c << 'EOF'\n#include "kernel/types.h"\n#include "kernel/stat.h"\n#include "user/user.h"\n\n// user-level sleep for xv6\n// pauses for the given number of ticks\n\nint\nmain(int argc, char *argv[])\n{\n  // need exactly one argument (the number of ticks)\n  if(argc != 2){\n    fprintf(2, "Usage: sleep <ticks>\n");\n    exit(1);\n  }\n\n  // convert the argument string to an int\n  int ticks = atoi(argv[1]);\n\n  // call the sleep syscall\n  sleep(ticks);\n\n  exit(0);\n}\nEOF
+  698  cat user/sleep.c
+  699  nano Makefile
+  700  grep -A 20 "^UPROGS" Makefile
+  701  make qemu
+  702  ls -la user/sleep.o user/_sleep
+  703  nano Makefile
+  704  grep "^CFLAGS" Makefile
+  705  make clean
+  706  make qemu
+  707  nano user/usertests.c
+  708  grep -n "^rwsbrk" user/usertests.c
+  709  make qemu
+  710  ./grade-lab-util sleep
